@@ -321,12 +321,8 @@ const Contact = () => {
                                 <span className="block text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4 group-hover:text-[#d4cfc7] transition-colors"> Accès Libre 7j/7</span>
                                 <div className="space-y-2 mb-4">
                                     <div className="flex items-center justify-between max-w-[320px] border-b border-white/5 pb-1">
-                                        <span className="text-white/70 font-light text-sm">Lundi au jeudi</span>
-                                        <span style={{ fontFamily: DISPLAY }} className="text-lg text-white">7h30 — 21h00</span>
-                                    </div>
-                                    <div className="flex items-center justify-between max-w-[320px] border-b border-white/5 pb-1">
-                                        <span className="text-white/70 font-light text-sm">Vendredi</span>
-                                        <span style={{ fontFamily: DISPLAY }} className="text-lg text-white">8h30 — 21h00</span>
+                                        <span className="text-white/70 font-light text-sm">Lundi au vendredi</span>
+                                        <span style={{ fontFamily: DISPLAY }} className="text-lg text-white">8h30 — 20h30</span>
                                     </div>
                                     <div className="flex items-center justify-between max-w-[320px]">
                                         <span className="text-white/70 font-light text-sm">Samedi & Dimanche</span>
