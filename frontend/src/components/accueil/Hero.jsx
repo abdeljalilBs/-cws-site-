@@ -196,6 +196,9 @@ const Hero = () => {
             </span>
           </Link>
         </motion.div>
+        <a className="cws-page-navigation mt-4" href="#navigation-cws">
+          Navigation du site
+        </a>
       </div>
 
       {/* Scroll */}

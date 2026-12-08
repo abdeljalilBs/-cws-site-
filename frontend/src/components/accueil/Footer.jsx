@@ -24,8 +24,10 @@ const Footer = () => {
     { label: 'Accueil', href: '#' },
     { label: 'Le club', href: '/club', isRoute: true },
     { label: 'Les coachs', href: '/coachs', isRoute: true },
+    { label: 'Les cours', href: '/activites', isRoute: true },
     { label: 'Planning', href: '/plannings', isRoute: true },
     { label: 'Tarifs', href: '/tarifs', isRoute: true },
+    { label: 'Contact', href: '/contact', isRoute: true },
   ];
   const legalLinks = [
     { label: 'Conditions générales de ventes', href: '#cgv' },
@@ -173,7 +175,7 @@ const Footer = () => {
             <div className="mb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#b3a996]">
               Navigation
             </div>
-            <nav className="flex flex-col">
+            <nav id="navigation-cws" aria-label="Navigation du site" tabIndex={-1} className="flex flex-col">
               {navLinks.map((l) => (
                 <NavLink key={l.label} link={l} />
               ))}
