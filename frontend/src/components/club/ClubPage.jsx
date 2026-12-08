@@ -212,7 +212,7 @@ const ClubPage = () => {
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center justify-between gap-3 border-b border-white/5 pb-1.5">
                       <span className="text-white/70 font-light">Lundi au vendredi</span>
-                      <span style={{ fontFamily: DISPLAY }} className="text-base text-[#d4cfc7] tracking-wide">8h30 – 20h30</span>
+                      <span style={{ fontFamily: DISPLAY }} className="text-base text-[#d4cfc7] tracking-wide">8h30 – 21h00</span>
                     </div>
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-white/70 font-light">Samedi & Dimanche</span>

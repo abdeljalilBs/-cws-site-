@@ -322,7 +322,7 @@ const Contact = () => {
                                 <div className="space-y-2 mb-4">
                                     <div className="flex items-center justify-between max-w-[320px] border-b border-white/5 pb-1">
                                         <span className="text-white/70 font-light text-sm">Lundi au vendredi</span>
-                                        <span style={{ fontFamily: DISPLAY }} className="text-lg text-white">8h30 — 20h30</span>
+                                        <span style={{ fontFamily: DISPLAY }} className="text-lg text-white">8h30 — 21h00</span>
                                     </div>
                                     <div className="flex items-center justify-between max-w-[320px]">
                                         <span className="text-white/70 font-light text-sm">Samedi & Dimanche</span>
