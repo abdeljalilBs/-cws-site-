@@ -85,13 +85,13 @@ const Navbar = () => {
       <button
         ref={menuButton}
         type="button"
-        className="cws-page-navigation cws-menu-button"
+        className="cws-menu-button"
+        aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
         aria-expanded={isOpen}
         aria-controls="cws-mobile-links"
         onClick={() => setIsOpen((open) => !open)}
       >
-        {isOpen ? <LuX aria-hidden="true" /> : <LuMenu aria-hidden="true" />}
-        Menu
+        {isOpen ? <LuX size={24} aria-hidden="true" /> : <LuMenu size={24} aria-hidden="true" />}
       </button>
       <div id="cws-mobile-links" className="cws-mobile-links" hidden={!isOpen}>
         {[...navLinks, { name: 'Contact', to: '/contact' }].map((link) => (
