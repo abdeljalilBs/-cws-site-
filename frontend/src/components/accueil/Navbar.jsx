@@ -1,10 +1,18 @@
-import { useState, useEffect } from 'react';
-import { LuChevronRight } from 'react-icons/lu';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { LuChevronRight, LuMenu, LuX } from 'react-icons/lu';
+import { Link, useLocation } from 'react-router-dom';
 import LazyImage from '../LazyImage';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
   // Détecter le scroll pour accentuer l'effet de la pilule (Glassmorphism)
   useEffect(() => {
     const handleScroll = () => {
@@ -26,19 +34,26 @@ const Navbar = () => {
 
   return (
     <nav
+      aria-label="Navigation principale"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isOpen) {
+          setIsOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
       className={`cws-header flex items-center justify-between px-4 sm:px-6 py-2.5 rounded-full border ${isScrolled
         ? 'bg-[#0a0a0a]/90 lg:bg-[#0a0a0a]/80 lg:backdrop-blur-xl border-white/10 shadow-2xl'
         : 'bg-[#0a0a0a]/90 lg:bg-[#0a0a0a]/40 lg:backdrop-blur-md border-white/5'
       }`}
     >
       {/* Logo CWS */}
-      <Link to="/" className="flex-shrink-0 mr-4 sm:mr-6 md:mr-8 flex items-center">
+      <Link to="/" className="w-[54px] md:w-[60px] shrink-0 mr-4 sm:mr-6 md:mr-8" onClick={() => setIsOpen(false)}>
         <LazyImage
           publicId="cws-site/image-logo"
           width={600}
           eager={true}
           alt="Logo CWS"
-          className="h-9 md:h-10 w-auto aspect-[3/2]"
+          className="h-9 md:h-10 w-full"
           imgClassName="object-contain"
         />
       </Link>
@@ -67,9 +82,24 @@ const Navbar = () => {
         </Link>
       </div>
 
-      <a className="cws-page-navigation" href="#navigation-cws">
+      <button
+        ref={menuButton}
+        type="button"
+        className="cws-page-navigation cws-menu-button"
+        aria-expanded={isOpen}
+        aria-controls="cws-mobile-links"
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        {isOpen ? <LuX aria-hidden="true" /> : <LuMenu aria-hidden="true" />}
         Menu
-      </a>
+      </button>
+      <div id="cws-mobile-links" className="cws-mobile-links" hidden={!isOpen}>
+        {[...navLinks, { name: 'Contact', to: '/contact' }].map((link) => (
+          <Link key={link.to} to={link.to} onClick={() => setIsOpen(false)}>
+            {link.name}
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 };
