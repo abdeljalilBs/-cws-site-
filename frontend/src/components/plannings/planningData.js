@@ -1,9 +1,9 @@
 export const days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 
 export const ranges = {
-  Wellness: "Travail postural, mobilité et souplesse. Renforcez votre corps de l'intérieur et retrouvez votre liberté de mouvement, en douceur et en précision.",
-  Cardio: "Endurance et dynamisme. Un entraînement rythmé pour repousser vos limites et améliorer durablement votre condition physique.",
-  Performance: "Renforcement musculaire et tonicité. Développez votre force et vos capacités physiques, encadré à chaque répétition.",
+  Wellness: 'Des cours doux et techniques pour retrouver équilibre, mobilité et bien-être.',
+  Cardio: 'Des entraînements dynamiques pour développer votre endurance, repousser vos limites et améliorer votre condition physique.',
+  Performance: 'Des cours de renforcement musculaire conçus pour développer votre force, votre tonicité et vos capacités physiques.',
 };
 
 export const moments = ['Matin', 'Midi', 'Soir'];

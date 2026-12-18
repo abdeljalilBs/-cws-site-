@@ -6,6 +6,7 @@ import { calendarEvent, clubDayIndex, formatOccurrence, formatTime, nextClass, n
 import './plannings.css';
 
 const reserveVisit = 'tel:+33677884469';
+const classTimes = [...new Set(classes.map((course) => course.time))].sort();
 
 function FilterGroup({ label, options, value, onChange }) {
   return (
@@ -108,6 +109,7 @@ export default function PlanningsPage() {
   const [now, setNow] = useState(() => new Date());
   const [range, setRange] = useState('');
   const [moment, setMoment] = useState('');
+  const [time, setTime] = useState('');
   const [desktopDay, setDesktopDay] = useState('');
   const [selectedDay, setSelectedDay] = useState(null);
   const [detail, setDetail] = useState(null);
@@ -127,7 +129,9 @@ export default function PlanningsPage() {
   const today = clubDayIndex(now);
   const upcoming = nextClass(now);
   const mobileDay = selectedDay ?? (today < days.length ? today : (upcoming?.course.dayIndex ?? 0));
-  const matchesFilters = (course) => (!range || course.range === range) && (!moment || course.moment === moment);
+  const matchesFilters = (course) => (!range || course.range === range)
+    && (!moment || course.moment === moment)
+    && (!time || course.time === time);
   const matching = classes.filter(matchesFilters);
   const desktopCount = matching.filter((course) => desktopDay === '' || course.dayIndex === Number(desktopDay)).length;
   const mobileCount = matching.filter((course) => course.dayIndex === mobileDay).length;
@@ -177,7 +181,17 @@ export default function PlanningsPage() {
           <div className="planning-toolbar">
             <FilterGroup label="Gamme" options={['Toutes', ...Object.keys(ranges)]} value={range} onChange={setRange} />
             <FilterGroup label="Moment" options={['Tous', ...moments]} value={moment} onChange={setMoment} />
-            <label className="planning-day-filter">
+            <label className="planning-select-filter">
+              <span>Heure</span>
+              <span className="planning-select">
+                <select value={time} onChange={(event) => setTime(event.target.value)}>
+                  <option value="">Toutes les heures</option>
+                  {classTimes.map((hour) => <option value={hour} key={hour}>{formatTime(hour)}</option>)}
+                </select>
+                <LuChevronDown size={14} aria-hidden="true" />
+              </span>
+            </label>
+            <label className="planning-select-filter planning-day-filter">
               <span>Jour</span>
               <span className="planning-select">
                 <select value={desktopDay} onChange={(event) => setDesktopDay(event.target.value)}>
