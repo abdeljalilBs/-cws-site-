@@ -7,7 +7,7 @@ import './plannings.css';
 
 const reserveVisit = 'tel:+33677884469';
 
-function FilterGroup({ label, options, value, onChange, showRange = false }) {
+function FilterGroup({ label, options, value, onChange }) {
   return (
     <fieldset className="planning-filter">
       <legend>{label}</legend>
@@ -16,11 +16,9 @@ function FilterGroup({ label, options, value, onChange, showRange = false }) {
           <button
             type="button"
             key={option}
-            data-range={showRange ? option : undefined}
             aria-pressed={index === 0 ? !value : value === option}
             onClick={() => onChange(index === 0 ? '' : option)}
           >
-            {showRange && index > 0 && <span className="planning-dot" aria-hidden="true" />}
             {option}
           </button>
         ))}
@@ -34,7 +32,6 @@ function CourseCard({ course, dimmed, upcoming, onOpen }) {
     <button
       type="button"
       className="planning-card"
-      data-range={course.range}
       data-dimmed={dimmed}
       data-upcoming={upcoming}
       aria-haspopup="dialog"
@@ -46,9 +43,7 @@ function CourseCard({ course, dimmed, upcoming, onOpen }) {
         <LuArrowUpRight className="planning-card-arrow" size={15} aria-hidden="true" />
       </span>
       <span className="planning-card-name">{course.name}</span>
-      <span className="planning-card-range">
-        <span className="planning-dot" aria-hidden="true" />{course.range}
-      </span>
+      <span className="planning-card-range">{course.range}</span>
     </button>
   );
 }
@@ -82,11 +77,11 @@ function CourseDialog({ detail, onClose }) {
       }}
     >
       {detail && (
-        <div className="planning-dialog-content" data-range={detail.course.range}>
+        <div className="planning-dialog-content">
           <button className="planning-close" type="button" aria-label="Fermer" onClick={() => dialog.current.close()}>
             <LuX size={19} aria-hidden="true" />
           </button>
-          <p className="planning-card-range"><span className="planning-dot" aria-hidden="true" />{detail.course.range}</p>
+          <p className="planning-card-range">{detail.course.range}</p>
           <h2 id="planning-course-title">{detail.course.name}</h2>
           <p className="planning-detail-time">
             <time dateTime={detail.start.toISOString()}>
@@ -180,7 +175,7 @@ export default function PlanningsPage() {
 
         <section aria-label="Planning de la semaine">
           <div className="planning-toolbar">
-            <FilterGroup label="Gamme" options={['Toutes', ...Object.keys(ranges)]} value={range} onChange={setRange} showRange />
+            <FilterGroup label="Gamme" options={['Toutes', ...Object.keys(ranges)]} value={range} onChange={setRange} />
             <FilterGroup label="Moment" options={['Tous', ...moments]} value={moment} onChange={setMoment} />
             <label className="planning-day-filter">
               <span>Jour</span>
