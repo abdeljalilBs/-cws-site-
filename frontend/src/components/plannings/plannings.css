@@ -131,7 +131,7 @@
 
 .planning-next-info > span,
 .planning-filter legend,
-.planning-day-filter > span:first-child,
+.planning-select-filter > span:first-child,
 .planning-day-heading > span,
 .planning-next-label {
   font-size: .625rem;
@@ -159,7 +159,7 @@
 .planning-filter { min-width: 0; }
 
 .planning-filter legend,
-.planning-day-filter > span:first-child {
+.planning-select-filter > span:first-child {
   margin-bottom: .45rem;
   color: var(--planning-greige);
 }
@@ -203,7 +203,7 @@
   color: var(--planning-black);
 }
 
-.planning-day-filter { display: grid; }
+.planning-select-filter { display: grid; }
 
 .planning-select { position: relative; }
 
