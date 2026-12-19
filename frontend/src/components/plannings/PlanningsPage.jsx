@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { LuArrowUpRight, LuCalendarDays, LuChevronDown, LuX } from 'react-icons/lu';
 import clubPhoto from '../../assets/materiel.png';
-import { classes, classesByDay, days, durationMinutes, moments, ranges } from './planningData';
+import { classes, classesByDay, days, durationMinutes, ranges } from './planningData';
 import { calendarEvent, clubDayIndex, formatOccurrence, formatTime, nextClass, nextOccurrence } from './planningCalendar';
 import './plannings.css';
 
 const reserveVisit = 'tel:+33677884469';
 const classTimes = [...new Set(classes.map((course) => course.time))].sort();
+const slotPeriods = classTimes.map((hour) => classes.find((course) => course.time === hour).moment);
+const periodGroups = [...new Set(slotPeriods)].map((name) => ({
+  name,
+  firstRow: slotPeriods.indexOf(name) + 2,
+  lastRow: slotPeriods.lastIndexOf(name) + 3,
+}));
 
 function FilterGroup({ label, options, value, onChange }) {
   return (
@@ -108,7 +114,6 @@ function CourseDialog({ detail, onClose }) {
 export default function PlanningsPage() {
   const [now, setNow] = useState(() => new Date());
   const [range, setRange] = useState('');
-  const [moment, setMoment] = useState('');
   const [time, setTime] = useState('');
   const [desktopDay, setDesktopDay] = useState('');
   const [selectedDay, setSelectedDay] = useState(null);
@@ -130,7 +135,6 @@ export default function PlanningsPage() {
   const upcoming = nextClass(now);
   const mobileDay = selectedDay ?? (today < days.length ? today : (upcoming?.course.dayIndex ?? 0));
   const matchesFilters = (course) => (!range || course.range === range)
-    && (!moment || course.moment === moment)
     && (!time || course.time === time);
   const matching = classes.filter(matchesFilters);
   const desktopCount = matching.filter((course) => desktopDay === '' || course.dayIndex === Number(desktopDay)).length;
@@ -179,8 +183,7 @@ export default function PlanningsPage() {
 
         <section aria-label="Planning de la semaine">
           <div className="planning-toolbar">
-            <FilterGroup label="Gamme" options={['Toutes', ...Object.keys(ranges)]} value={range} onChange={setRange} />
-            <FilterGroup label="Moment" options={['Tous', ...moments]} value={moment} onChange={setMoment} />
+            <FilterGroup label="Cours" options={['Tous', ...Object.keys(ranges)]} value={range} onChange={setRange} />
             <label className="planning-select-filter">
               <span>Heure</span>
               <span className="planning-select">
@@ -220,7 +223,12 @@ export default function PlanningsPage() {
 
           <p className="planning-count planning-count-desktop" role="status">{filterMessage(desktopCount)}</p>
           <p className="planning-count planning-count-mobile" role="status">{filterMessage(mobileCount)}</p>
-          <div className="planning-week" ref={weekGrid}>
+          <div className="planning-week" ref={weekGrid} style={{ '--planning-slot-count': classTimes.length }}>
+            {periodGroups.map(({ name, firstRow, lastRow }) => (
+              <div key={name} className="planning-period" style={{ gridRow: `${firstRow} / ${lastRow}` }}>
+                {name}
+              </div>
+            ))}
             {days.map((day, index) => (
               <section
                 key={day}
@@ -235,16 +243,28 @@ export default function PlanningsPage() {
                   {index === today && <span>Aujourd’hui</span>}
                 </header>
                 <ul className="planning-cards">
-                  {classesByDay[index].map((course) => (
-                    <li key={course.id}>
-                      <CourseCard
-                        course={course}
-                        dimmed={!matchesFilters(course)}
-                        upcoming={upcoming?.course === course}
-                        onOpen={openCourse}
-                      />
-                    </li>
-                  ))}
+                  {classTimes.map((hour, slotIndex) => {
+                    const slotCourses = classesByDay[index].filter((course) => course.time === hour);
+                    if (slotCourses.length === 0) return null;
+
+                    const period = slotPeriods[slotIndex];
+                    const firstInPeriod = classesByDay[index].find((course) => course.moment === period)?.time === hour;
+
+                    return (
+                      <li key={hour} className="planning-slot" style={{ '--planning-slot-row': slotIndex + 1 }}>
+                        {firstInPeriod && <p className="planning-slot-period">{period}</p>}
+                        {slotCourses.map((course) => (
+                          <CourseCard
+                            key={course.id}
+                            course={course}
+                            dimmed={!matchesFilters(course)}
+                            upcoming={upcoming?.course === course}
+                            onOpen={openCourse}
+                          />
+                        ))}
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             ))}

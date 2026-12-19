@@ -6,7 +6,6 @@ export const ranges = {
   Performance: 'Des cours de renforcement musculaire conçus pour développer votre force, votre tonicité et vos capacités physiques.',
 };
 
-export const moments = ['Matin', 'Midi', 'Soir'];
 export const durationMinutes = 45;
 
 // Planning 2027 fourni dans preview-planning-cws-2027-v2.html.
